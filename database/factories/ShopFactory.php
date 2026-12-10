@@ -14,7 +14,7 @@ class ShopFactory extends Factory
         return [
             'name' => fake()->company(),
             'code' => Str::upper(fake()->unique()->bothify('??####')),
-            'phone' => '+263 77 '.fake()->numerify('### ####'),
+            'phone' => '+26377'.fake()->numerify('#######'),
             'currency' => 'USD',
             'tax_inclusive' => true,
             'status' => 'active',

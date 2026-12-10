@@ -1,4 +1,4 @@
-# Retail ERP
+# StockPoint
 
 Multi-tenant inventory, point of sale and analytics for retail shops.
 
@@ -60,7 +60,7 @@ Roles and their permissions are in [`config/pos.php`](config/pos.php).
 **Scheduler** (hourly sales summaries). Add one cron entry:
 
 ```cron
-* * * * * cd /var/www/retail-erp && php artisan schedule:run >> /dev/null 2>&1
+* * * * * cd /var/www/stockpoint && php artisan schedule:run >> /dev/null 2>&1
 ```
 
 On Windows use Task Scheduler to run `php artisan schedule:run` every minute, or `php artisan schedule:work` while developing.
@@ -68,8 +68,8 @@ On Windows use Task Scheduler to run `php artisan schedule:run` every minute, or
 **Queue worker** (large CSV exports), kept alive by Supervisor or systemd:
 
 ```ini
-[program:retail-erp-queue]
-command=php /var/www/retail-erp/artisan queue:work --tries=1 --timeout=600 --max-time=3600
+[program:stockpoint-queue]
+command=php /var/www/stockpoint/artisan queue:work --tries=1 --timeout=600 --max-time=3600
 autostart=true
 autorestart=true
 stopwaitsecs=610

@@ -1,7 +1,7 @@
 <x-layouts.app title="Welcome">
-    <section class="card text-center">
-        <p class="text-sm text-slate-600">Your shop code. Staff need it every time they sign in.</p>
-        <p class="my-2 font-mono text-5xl font-bold tracking-[0.3em] text-indigo-700">{{ $shop->code }}</p>
+    <section class="rounded-2xl bg-ink p-8 text-center text-white">
+        <p class="text-sm text-slate-300">Your shop code. Staff need it every time they sign in.</p>
+        <p class="my-2 font-mono text-5xl font-bold tracking-[0.3em] text-brand-300">{{ $shop->code }}</p>
     </section>
 
     @php

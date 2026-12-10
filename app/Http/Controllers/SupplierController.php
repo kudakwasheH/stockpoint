@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\PurchaseOrder;
 use App\Models\Supplier;
+use App\Rules\InternationalPhone;
+use App\Support\PhoneNumber;
 use App\Support\TenantRule;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -53,9 +55,11 @@ class SupplierController extends Controller
 
     private function validated(Request $request, ?Supplier $supplier = null): array
     {
+        $request->merge(['phone' => PhoneNumber::normalize($request->input('phone'))]);
+
         return $request->validate([
             'name' => ['required', 'string', 'max:255', TenantRule::unique('suppliers', 'name')->ignore($supplier)],
-            'phone' => ['nullable', 'string', 'max:30'],
+            'phone' => ['nullable', new InternationalPhone],
             'email' => ['nullable', 'email', 'max:255'],
             'address' => ['nullable', 'string', 'max:255'],
             'lead_time_days' => ['required', 'integer', 'min:0', 'max:365'],

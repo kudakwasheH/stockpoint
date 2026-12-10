@@ -27,6 +27,7 @@
             <p class="flex justify-between"><span>Change</span><span>{{ number_format((float) $sale->change_due, 2) }}</span></p>
         @endif
         <p class="mt-3 text-center">Thank you!</p>
+        <div class="mt-3 flex justify-center border-t border-dashed border-black pt-3"><x-logo variant="mono" size="sm" /></div>
         <button type="button" class="btn mt-3 w-full print:hidden" onclick="window.print()" autofocus>Print</button>
     </main>
 </x-layouts.base>

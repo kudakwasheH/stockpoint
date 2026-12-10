@@ -3,7 +3,7 @@
         @csrf
         @method('PUT')
         <x-field label="Shop name" name="name" :value="$shop->name" required />
-        <x-field label="Phone" name="phone" :value="$shop->phone" required />
+        <x-field label="Phone" name="phone" type="tel" autocomplete="tel" placeholder="+263 77 123 4567" :value="$shop->phone" required />
         <x-field label="Currency" name="currency" :value="$shop->currency" :options="array_combine(config('pos.currencies'), config('pos.currencies'))" />
         <p class="text-xs text-slate-500">Changing currency relabels amounts; it does not convert them.</p>
         <label class="flex items-center gap-2 text-sm">

@@ -14,7 +14,7 @@ class CustomerFactory extends Factory
         return [
             'shop_id' => Shop::factory(),
             'name' => fake()->name(),
-            'phone' => '+263 77 '.fake()->numerify('### ####'),
+            'phone' => '+26377'.fake()->numerify('#######'),
         ];
     }
 }

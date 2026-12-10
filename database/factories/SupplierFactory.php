@@ -14,7 +14,7 @@ class SupplierFactory extends Factory
         return [
             'shop_id' => Shop::factory(),
             'name' => fake()->unique()->company(),
-            'phone' => '+263 77 '.fake()->numerify('### ####'),
+            'phone' => '+26377'.fake()->numerify('#######'),
             'lead_time_days' => 7,
         ];
     }

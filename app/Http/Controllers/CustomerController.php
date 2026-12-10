@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Enums\PaymentMethod;
 use App\Models\Customer;
+use App\Rules\InternationalPhone;
 use App\Services\RegisterService;
+use App\Support\PhoneNumber;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -15,10 +17,11 @@ class CustomerController extends Controller
     public function index(Request $request): View
     {
         $search = addcslashes((string) $request->string('q'), '%_\\');
+        $phone = addcslashes(PhoneNumber::searchTerm((string) $request->string('q')), '%_\\');
 
         return view('customers.index', [
             'customers' => Customer::query()
-                ->when($search !== '', fn ($query) => $query->where(fn ($inner) => $inner->where('name', 'like', "%{$search}%")->orWhere('phone', 'like', "%{$search}%")))
+                ->when($search !== '', fn ($query) => $query->where(fn ($inner) => $inner->where('name', 'like', "%{$search}%")->orWhere('phone', 'like', "%{$phone}%")))
                 ->orderBy('name')
                 ->paginate(25)
                 ->withQueryString(),
@@ -74,9 +77,11 @@ class CustomerController extends Controller
 
     private function validated(Request $request): array
     {
+        $request->merge(['phone' => PhoneNumber::normalize($request->input('phone'))]);
+
         return $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:30'],
+            'phone' => ['nullable', new InternationalPhone],
             'email' => ['nullable', 'email', 'max:255'],
             'credit_limit' => ['nullable', 'decimal:0,2', 'min:0', 'max:99999999'],
         ]);

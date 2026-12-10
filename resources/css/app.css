@@ -1,31 +1,49 @@
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../js/**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    /* StockPoint brand: navy ink and teal. */
+    --color-ink: #0f2a44;
+    --color-ink-soft: #1c3b5a;
+    --color-brand-50: #f0fdfa;
+    --color-brand-100: #ccfbf1;
+    --color-brand-300: #5eead4;
+    --color-brand-500: #14b8a6;
+    --color-brand-600: #0d9488;
+    --color-brand-700: #0f766e;
+    --color-brand-800: #115e59;
+}
+
+@layer base {
+    h1, h2, h3 { @apply font-display text-ink; }
+    ::selection { @apply bg-brand-100; }
 }
 
 @layer components {
-    .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-50; }
-    .btn-secondary { @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-100; }
-    .btn-danger { @apply bg-red-600 hover:bg-red-700; }
-    .btn-sm { @apply px-2.5 py-1 text-xs; }
-    .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-2 focus:outline-indigo-500; }
-    .card { @apply rounded-xl border border-slate-200 bg-white p-4 shadow-xs; }
+    .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40; }
+    .btn-secondary { @apply bg-white text-ink shadow-none ring-1 ring-slate-200 ring-inset hover:bg-slate-100; }
+    .btn-danger { @apply bg-white text-red-700 shadow-none ring-1 ring-red-200 ring-inset hover:bg-red-50; }
+    .btn-sm { @apply rounded-lg px-3 py-1.5 text-xs; }
+    .input { @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm transition placeholder:text-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-500/15 focus:outline-none; }
+    input[type='checkbox'] { @apply size-4 rounded accent-brand-700; }
+    .card { @apply rounded-2xl border border-slate-200/70 bg-white p-5 shadow-[0_1px_2px_rgb(15_42_68/0.04),0_8px_24px_-16px_rgb(15_42_68/0.18)]; }
     .table { @apply w-full text-left text-sm; }
-    .table th { @apply border-b border-slate-200 px-3 py-2 text-xs font-semibold tracking-wide whitespace-nowrap text-slate-500 uppercase; }
-    .table td { @apply border-b border-slate-100 px-3 py-2 align-middle; }
-    .num { @apply text-right tabular-nums; }
+    .table th { @apply border-b border-slate-200 bg-slate-50/70 px-4 py-3 text-[0.7rem] font-semibold tracking-wider whitespace-nowrap text-slate-500 uppercase; }
+    .table td { @apply border-b border-slate-100 px-4 py-3 align-middle; }
+    .table tbody tr { @apply transition-colors hover:bg-brand-50/50; }
+    .table tbody tr:last-child td { @apply border-b-0; }
+    .num { @apply text-right whitespace-nowrap tabular-nums; }
     .table th.num { @apply text-right; }
-    .badge { @apply inline-block rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700; }
-    .badge-green { @apply bg-green-100 text-green-800; }
-    .badge-red { @apply bg-red-100 text-red-800; }
-    .badge-amber { @apply bg-amber-100 text-amber-900; }
-    .link { @apply font-medium text-indigo-700 hover:underline; }
+    .badge { @apply inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700; }
+    .badge-green { @apply bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20 ring-inset; }
+    .badge-red { @apply bg-red-50 text-red-700 ring-1 ring-red-600/20 ring-inset; }
+    .badge-amber { @apply bg-amber-50 text-amber-800 ring-1 ring-amber-600/25 ring-inset; }
+    .link { @apply font-medium text-brand-700 underline-offset-4 hover:underline; }
 }
 
 [x-cloak] {

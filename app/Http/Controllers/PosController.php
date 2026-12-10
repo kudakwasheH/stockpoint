@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\StockLevel;
 use App\Services\RegisterService;
 use App\Services\SaleService;
+use App\Support\PhoneNumber;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -66,10 +67,12 @@ class PosController extends Controller
 
     public function customers(Request $request): JsonResponse
     {
-        $term = '%'.addcslashes((string) $request->validate(['q' => ['required', 'string', 'max:100']])['q'], '%_\\').'%';
+        $query = $request->validate(['q' => ['required', 'string', 'max:100']])['q'];
+        $term = '%'.addcslashes($query, '%_\\').'%';
+        $phone = '%'.addcslashes(PhoneNumber::searchTerm($query), '%_\\').'%';
 
         return response()->json(Customer::query()
-            ->where(fn ($query) => $query->where('name', 'like', $term)->orWhere('phone', 'like', $term))
+            ->where(fn ($query) => $query->where('name', 'like', $term)->orWhere('phone', 'like', $phone))
             ->orderBy('name')
             ->limit(8)
             ->get(['id', 'name', 'phone', 'balance', 'credit_limit']));

@@ -21,14 +21,26 @@
         <p x-show="error" x-cloak x-text="error" role="alert" class="text-sm text-red-700"></p>
 
         <template x-if="data">
-            <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
-                @foreach (['revenue' => 'Revenue', 'net_revenue' => 'Net revenue', 'gross_profit' => 'Gross profit', 'margin' => 'Margin', 'cogs' => 'Cost of goods', 'tax' => 'Tax', 'discounts' => 'Discounts', 'transactions' => 'Transactions', 'avg_basket' => 'Average basket', 'items_sold' => 'Items sold', 'voids' => 'Voided sales', 'void_value' => 'Voided value'] as $key => $label)
-                    <div class="card">
-                        <p class="text-xs text-slate-500">{{ $label }}</p>
-                        <p class="text-lg font-semibold" x-text="@if (in_array($key, ['margin'])) `${data.kpis.{{ $key }}.value}%` @elseif (in_array($key, ['transactions', 'items_sold', 'voids'])) data.kpis.{{ $key }}.value @else money(data.kpis.{{ $key }}.value) @endif"></p>
-                        <p class="text-xs text-slate-600" x-text="data.kpis.{{ $key }}.change === null ? 'No earlier figure' : `${data.kpis.{{ $key }}.change >= 0 ? '▲' : '▼'} ${Math.abs(data.kpis.{{ $key }}.change)}% vs previous period`"></p>
+            <div class="space-y-3">
+                {{-- Headline figures. For costs, discounts and voids a rise is the bad direction. --}}
+                @php($better = ['revenue' => 1, 'net_revenue' => 1, 'gross_profit' => 1, 'margin' => 1, 'transactions' => 1, 'avg_basket' => 1, 'items_sold' => 1, 'cogs' => 0, 'tax' => 0, 'discounts' => -1, 'voids' => -1, 'void_value' => -1])
+                @foreach ([
+                    ['grid-cols-1 sm:grid-cols-2 xl:grid-cols-4', 'text-2xl sm:text-3xl', ['revenue' => 'Revenue', 'gross_profit' => 'Gross profit', 'margin' => 'Margin', 'transactions' => 'Transactions']],
+                    ['grid-cols-2 sm:grid-cols-4 2xl:grid-cols-8', 'text-base', ['net_revenue' => 'Net revenue', 'cogs' => 'Cost of goods', 'avg_basket' => 'Average basket', 'items_sold' => 'Items sold', 'tax' => 'Tax', 'discounts' => 'Discounts', 'voids' => 'Voided sales', 'void_value' => 'Voided value']],
+                ] as [$grid, $size, $figures])
+                    <div class="grid gap-3 {{ $grid }}">
+                        @foreach ($figures as $key => $label)
+                            <div class="card !p-4">
+                                <p class="text-xs font-medium text-slate-500">{{ $label }}</p>
+                                <p class="mt-1 font-display font-bold break-words text-ink tabular-nums {{ $size }}" x-text="@if ($key === 'margin') `${data.kpis.margin.value}%` @elseif (in_array($key, ['transactions', 'items_sold', 'voids'])) data.kpis.{{ $key }}.value @else money(data.kpis.{{ $key }}.value) @endif"></p>
+                                <span class="badge mt-2" x-show="data.kpis.{{ $key }}.change !== null" :class="trend(data.kpis.{{ $key }}.change, {{ $better[$key] }})"
+                                    x-text="data.kpis.{{ $key }}.change === null ? '' : `${data.kpis.{{ $key }}.change >= 0 ? '▲' : '▼'} ${Math.abs(data.kpis.{{ $key }}.change)}%`" title="Compared with the previous period"></span>
+                                <p class="mt-2 text-xs text-slate-400" x-show="data.kpis.{{ $key }}.change === null">No earlier figure</p>
+                            </div>
+                        @endforeach
                     </div>
                 @endforeach
+                <p class="text-xs text-slate-500">Percentages compare with the previous period of the same length.</p>
             </div>
         </template>
 
@@ -59,7 +71,7 @@
 
         <template x-if="data">
             <div class="grid gap-4 xl:grid-cols-2">
-                <section class="card overflow-x-auto">
+                <section class="card overflow-x-auto xl:order-first xl:col-span-2">
                     <div class="mb-2 flex items-center justify-between">
                         <h2 class="font-semibold">Top products</h2>
                         <select class="input w-auto" x-model="topBy" aria-label="Rank by"><option value="revenue">By revenue</option><option value="profit">By profit</option><option value="quantity">By quantity</option></select>
@@ -72,7 +84,7 @@
                     </table>
                 </section>
 
-                <section class="card overflow-x-auto">
+                <section class="card overflow-x-auto xl:order-first xl:col-span-2">
                     <h2 class="mb-2 font-semibold">Cashier performance</h2>
                     <table class="table">
                         <thead><tr><th>Cashier</th><th class="num">Sales</th><th class="num">Revenue</th><th class="num">Discount</th><th class="num">Voids</th><th class="num">Cash +/−</th><th>Signals</th></tr></thead>

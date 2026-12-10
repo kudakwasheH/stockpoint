@@ -70,7 +70,7 @@ class DemoShopSeeder extends Seeder
             Carbon::setTestNow($today->subDays(120)->setTime(8, 0));
 
             $owner = app(ShopRegistrar::class)->register([
-                'shop_name' => 'Demo Superette', 'phone' => '+263 77 000 0000', 'currency' => 'USD',
+                'shop_name' => 'Demo Superette', 'phone' => '+263770000000', 'currency' => 'USD',
                 'owner_name' => 'Olivia Owner', 'email' => 'owner@demo.test', 'username' => 'owner', 'password' => self::PASSWORD,
             ]);
             DB::table('shops')->where('id', $owner->shop_id)->update(['code' => self::SHOP_CODE]);
@@ -104,7 +104,7 @@ class DemoShopSeeder extends Seeder
         }
 
         $suppliers = collect([['National Foods Wholesale', 4], ['Delta Distributors', 3], ['Harare Cash & Carry', 7]])
-            ->map(fn (array $row): Supplier => Supplier::create(['name' => $row[0], 'lead_time_days' => $row[1], 'phone' => '+263 24 270 0000']));
+            ->map(fn (array $row): Supplier => Supplier::create(['name' => $row[0], 'lead_time_days' => $row[1], 'phone' => '+263242700000']));
 
         $inventory = app(InventoryService::class);
         $products = collect();
@@ -134,7 +134,7 @@ class DemoShopSeeder extends Seeder
         }
 
         $customers = collect(['Mrs Moyo', 'Mr Ncube', 'Sunrise School', 'Pastor Dube'])
-            ->map(fn (string $name): Customer => Customer::create(['name' => $name, 'phone' => '+263 71 '.mt_rand(1000000, 9999999), 'credit_limit' => '500.00']));
+            ->map(fn (string $name): Customer => Customer::create(['name' => $name, 'phone' => '+26371'.mt_rand(1000000, 9999999), 'credit_limit' => '500.00']));
 
         /* Lower product numbers sell far more often, giving a realistic ABC curve. */
         $pool = $products->take(29)->values()->flatMap(fn (Product $product, int $i) => array_fill(0, max(1, (int) round(40 / ($i % 11 + 1))), $product))->all();

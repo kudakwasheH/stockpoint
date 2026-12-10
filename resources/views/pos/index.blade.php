@@ -25,7 +25,7 @@
                 <ul x-cloak x-show="results.length" class="absolute z-10 mt-1 max-h-80 w-full overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-lg">
                     <template x-for="(product, index) in results" :key="product.id">
                         <li>
-                            <button type="button" class="flex w-full justify-between gap-3 px-3 py-2 text-left text-sm" :class="index === highlighted && 'bg-indigo-50'" x-on:click="add(product)">
+                            <button type="button" class="flex w-full justify-between gap-3 px-3 py-2 text-left text-sm" :class="index === highlighted && 'bg-brand-50'" x-on:click="add(product)">
                                 <span><span x-text="product.name"></span> <span class="text-slate-400" x-text="product.sku"></span></span>
                                 <span class="whitespace-nowrap"><span x-text="money(Math.round(product.price * 100))"></span>
                                     <span class="text-slate-500" x-show="product.stock !== null" x-text="`· ${product.stock} in stock`"></span></span>
@@ -77,7 +77,7 @@
                 <div x-show="!customer">
                     <input type="search" class="input" x-model="customerQuery" x-on:input.debounce.250ms="findCustomers()" placeholder="Name or phone" aria-label="Customer search">
                     <template x-for="found in customers" :key="found.id">
-                        <button type="button" class="block w-full px-2 py-1 text-left text-sm hover:bg-indigo-50" x-on:click="chooseCustomer(found)" x-text="`${found.name} ${found.phone ?? ''}`"></button>
+                        <button type="button" class="block w-full px-2 py-1 text-left text-sm hover:bg-brand-50" x-on:click="chooseCustomer(found)" x-text="`${found.name} ${found.phone ?? ''}`"></button>
                     </template>
                 </div>
             </div>

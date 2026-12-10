@@ -1,9 +1,14 @@
 /* Series colours pass the colour-vision and contrast checks on a white surface. */
-const BLUE = '#2a78d6';
+const TEAL = '#0d9488';
 const ORANGE = '#eb6834';
 const GRID = '#e2e8f0';
 
 const charts = {};
+
+const chartDefaults = (Chart) => {
+    Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+    Chart.defaults.color = '#64748b';
+};
 
 export default (config) => ({
     preset: '30d',
@@ -22,6 +27,10 @@ export default (config) => ({
 
     money(value) {
         return `${config.currency} ${Number(value ?? 0).toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    },
+
+    trend(change, better) {
+        return !change || !better ? '' : change * better > 0 ? 'badge-green' : 'badge-red';
     },
 
     async load() {
@@ -48,6 +57,7 @@ export default (config) => ({
 
             this.data = body;
             const { default: Chart } = await import('chart.js/auto');
+            chartDefaults(Chart);
             this.$nextTick(() => this.draw(Chart));
         } catch (error) {
             this.error = error.message || 'Could not load the figures.';
@@ -83,15 +93,15 @@ export default (config) => ({
         };
 
         const pair = (rows, extra) => [
-            series('Revenue', BLUE, rows.map((row) => row.revenue), extra),
+            series('Revenue', TEAL, rows.map((row) => row.revenue), extra),
             series('Profit', ORANGE, rows.map((row) => row.profit), extra),
         ];
         const { daily, monthly, categories, payments, branches } = this.data;
 
         render('daily', 'line', daily.map((row) => row.date), pair(daily, line));
         render('monthly', 'bar', monthly.map((row) => row.month), pair(monthly, bar));
-        render('categories', 'bar', categories.map((row) => row.category), [series('Revenue', BLUE, categories.map((row) => row.revenue), bar)], true);
-        render('payments', 'bar', payments.map((row) => row.method.replace('_', ' ')), [series('Amount', BLUE, payments.map((row) => row.amount), bar)], true);
+        render('categories', 'bar', categories.map((row) => row.category), [series('Revenue', TEAL, categories.map((row) => row.revenue), bar)], true);
+        render('payments', 'bar', payments.map((row) => row.method.replace('_', ' ')), [series('Amount', TEAL, payments.map((row) => row.amount), bar)], true);
         render('branches', 'bar', branches.map((row) => row.branch), pair(branches, bar));
     },
 
@@ -112,7 +122,7 @@ export default (config) => ({
         const max = Math.max(1, ...this.data.heatmap.map((item) => item.transactions));
         const value = this.cell(day, hour)?.transactions ?? 0;
 
-        return value ? `background-color: rgb(42 120 214 / ${0.15 + (0.85 * value) / max})` : 'background-color: #f1f5f9';
+        return value ? `background-color: rgb(13 148 136 / ${0.15 + (0.85 * value) / max})` : 'background-color: #f1f5f9';
     },
 
     describe(day, hour) {

@@ -3,7 +3,7 @@
         @csrf
         <x-field label="Shop name" name="shop_name" required autofocus />
         <div class="grid grid-cols-2 gap-3">
-            <x-field label="Phone" name="phone" type="tel" required />
+            <x-field label="Phone" name="phone" type="tel" autocomplete="tel" placeholder="+263 77 123 4567" required />
             <x-field label="Currency" name="currency" :options="array_combine(config('pos.currencies'), config('pos.currencies'))" value="USD" />
         </div>
         <x-field label="Your name" name="owner_name" required autocomplete="name" />
